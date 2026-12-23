@@ -1,0 +1,44 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  background: #f0f2f5;
+  min-height: 100vh;
+}
+
+.topbar {
+  background: #fff; padding: 14px 20px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex; align-items: baseline; gap: 12px;
+}
+.topbar .logo { font-size: 18px; font-weight: 700; color: #1f2937; }
+.topbar .subtitle { font-size: 12px; color: #9ca3af; }
+
+.wrap { width: 100%; max-width: 680px; margin: 0 auto; padding: 24px 16px; }
+
+.panel { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; }
+.lbl { font-size: 14px; color: #374151; display: block; margin-bottom: 8px; }
+textarea {
+  width: 100%; border: 1px solid #d1d5db; border-radius: 10px;
+  padding: 12px; font-size: 15px; font-family: inherit; resize: vertical; outline: none;
+}
+textarea:focus { border-color: #2563eb; }
+.btn-row { display: flex; align-items: center; gap: 14px; margin-top: 12px; flex-wrap: wrap; }
+.btn-row button {
+  border: none; background: #2563eb; color: #fff;
+  border-radius: 10px; padding: 10px 24px; font-size: 15px; cursor: pointer;
+}
+.btn-row button:disabled { opacity: 0.5; cursor: not-allowed; }
+.examples a { color: #2563eb; font-size: 13px; cursor: pointer; text-decoration: none; margin-right: 8px; }
+.examples a:hover { text-decoration: underline; }
+
+.result { margin-top: 16px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; }
+.r-head { display: flex; align-items: center; gap: 12px; }
+.r-label { color: #fff; border-radius: 6px; padding: 4px 14px; font-size: 16px; font-weight: 700; }
+.r-score { font-size: 14px; color: #374151; }
+.r-mode { font-size: 12px; color: #9ca3af; }
+.r-keys { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.key { background: #eef2ff; color: #4338ca; border-radius: 4px; padding: 2px 8px; font-size: 12px; }
+.r-reason { margin-top: 10px; font-size: 14px; color: #4b5563; line-height: 1.6; }
+
+.hint { text-align: center; font-size: 12px; color: #9ca3af; margin-top: 16px; }
