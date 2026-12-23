@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>文本情感分析系统</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">💬 文本情感分析系统</div>
+    <div class="subtitle">基于情感词典 · 大语言模型 + 离线回退</div>
+  </header>
+
+  <main class="wrap">
+    <div class="panel">
+      <label class="lbl">输入要分析的文本（评论 / 影评 / 微博 / 心情等）：</label>
+      <textarea id="text" rows="5" placeholder="例如：这家店的菜很好吃，服务也很热情，下次还会再来！"></textarea>
+      <div class="btn-row">
+        <button id="btn">分析情感</button>
+        <span class="examples">
+          <a data-t="这家店的菜很好吃，服务也很热情，下次还会再来！">示例：好评</a>
+          <a data-t="快递太慢了，包装还破了，很失望，不推荐。">示例：差评</a>
+        </span>
+      </div>
+    </div>
+
+    <div class="result" id="result" style="display:none">
+      <div class="r-head">
+        <span class="r-label" id="rLabel">中性</span>
+        <span class="r-score" id="rScore"></span>
+        <span class="r-mode" id="rMode"></span>
+      </div>
+      <div class="r-keys" id="rKeys"></div>
+      <div class="r-reason" id="rReason"></div>
+    </div>
+
+    <div class="hint">未配置大模型 API 时，使用离线情感词典模式分析</div>
+  </main>
+
+  <script>
+    const text = document.getElementById('text');
+    const btn = document.getElementById('btn');
+    const result = document.getElementById('result');
+    const rLabel = document.getElementById('rLabel');
+    const rScore = document.getElementById('rScore');
+    const rMode = document.getElementById('rMode');
+    const rKeys = document.getElementById('rKeys');
+    const rReason = document.getElementById('rReason');
+
+    const colors = { '正面': '#16a34a', '负面': '#dc2626', '中性': '#6b7280' };
+
+    async function analyze(t) {
+      t = (t || text.value).trim();
+      if (!t) return;
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/analyze', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: t })
+        });
+        const d = await res.json();
+        result.style.display = 'block';
+        rLabel.textContent = d.label;
+        rLabel.style.background = colors[d.label] || '#6b7280';
+        rScore.textContent = '情感得分：' + d.score;
+        rMode.textContent = d.mode === 'llm' ? '（大模型分析）' : '（离线词典分析）';
+        rKeys.innerHTML = (d.keywords || []).map(k => '<span class="key">' + k + '</span>').join('');
+        rReason.textContent = d.llm_reason || '';
+      } catch (e) {
+        result.style.display = 'block';
+        rLabel.textContent = '出错';
+        rReason.textContent = '请求失败，请确认服务已启动。';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    btn.addEventListener('click', () => analyze());
+    document.querySelectorAll('.examples a').forEach(a => {
+      a.addEventListener('click', () => { text.value = a.dataset.t; analyze(a.dataset.t); });
+    });
+  </script>
+</body>
+</html>
